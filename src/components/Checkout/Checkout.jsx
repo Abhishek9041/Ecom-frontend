@@ -8,6 +8,9 @@ import toast from "react-hot-toast";
 import Skeleton from "../Shared/Skeleton";
 import ErrorPage from "./ErrorPage";
 import PaymentMethod from "./paymentMethod";
+import OrderSummary from "./OrderSummary";
+import PaypalPayment from "./PaypalPayment";
+import StripePayment from "./StripePayment";
 
 
 const Checkout = () => {
@@ -16,6 +19,7 @@ const Checkout = () => {
   const {address,selectedUserCheckOutAddress} = useSelector((state) =>state.auth);
   const {isLoading,errorMessage} = useSelector((state) =>state.errors);
   const {paymentMethod} = useSelector((state) => state.payment)
+  const{cart,totalPrice} = useSelector((state) => state.carts);
   const steps = [
     "Address",
     "Payment Method",
@@ -58,6 +62,21 @@ const Checkout = () => {
 
           {activeStep === 0 && <AddressInfo address={address} />}
           {activeStep === 1 && <PaymentMethod/>}
+          {activeStep === 2 && <OrderSummary 
+                                totalPrice={totalPrice}
+                                cart = {cart}
+                                address={selectedUserCheckOutAddress}
+                                paymentMethod={paymentMethod}/>}
+          {activeStep === 3 && 
+                <>
+                {paymentMethod === 'Stripe' ? (
+                  <StripePayment/>
+                ) : (
+                  <PaypalPayment/>
+                )}
+                </>
+          }
+
       </div>
       )}
       
@@ -84,6 +103,7 @@ const Checkout = () => {
                   errorMessage || 
                   (activeStep === 0 && !selectedUserCheckOutAddress) ||
                   (activeStep == 1 && !paymentMethod)
+                  
                   ? "opacity-60"
                   : ""
                 }`}

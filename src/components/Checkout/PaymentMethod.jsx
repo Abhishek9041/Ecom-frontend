@@ -2,7 +2,7 @@ import { FormControl, FormControlLabel, Radio, RadioGroup } from "@mui/material"
 
 import { useDispatch, useSelector } from "react-redux"
 import { addPaymentMethod, createUserCart} from "../../store/Action";
-import { useEffect, useRef } from "react";
+import { useEffect} from "react";
 
 
 
@@ -53,7 +53,7 @@ const PaymentMethod = () => {
                     label="Paypal" 
                     className="text-gray-700"/>
                 <FormControlLabel 
-                    value="upi" 
+                    value="UPI" 
                     control={<Radio color ='primary'/>} 
                     label="UPI" 
                     className="text-gray-700"/>

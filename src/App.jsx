@@ -11,6 +11,7 @@ import LogIn from "./components/auth/LogIn";
 import PrivateRoute from "./components/PrivateRoute";
 import Register from "./components/auth/Register";
 import Checkout from "./components/Checkout/Checkout";
+import PaymentConfirmation from "./components/Checkout/PaymentConfirmation";
 function App() {
   return (
     <React.Fragment>
@@ -30,6 +31,7 @@ function App() {
         </Route>
         <Route path = '/' element={<PrivateRoute/>}>
           <Route path = '/checkout' element = { <Checkout/> }></Route>
+          <Route path = '/order-confirm' element = { <PaymentConfirmation/> }></Route>
         </Route>
       </Routes>
     </Router>

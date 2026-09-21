@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import api from "../../api/api";
 
 export const fetchProducts = (queryString) => async(dispatch) =>{
@@ -192,6 +193,7 @@ export const getUserAddresses = () => async(dispatch,getState) =>{
     }
 }
 export const selectUserCheckOutAddress = (address)=>{
+    localStorage.setItem("CHECKOUT_ADDRESS",JSON.stringify(address))
     console.log("Address disptach for Checkout")
     return  {
         type:"SELECT_CHECKOUT_ADDRESS",
@@ -273,6 +275,39 @@ export const getUserCart = () => async(dispatch,getState) =>{
             payload:error?.response?.data?.message || "failed to fetch cart items"
     
         })
+    }
+
+}
+export const createStripePaymentSecret = (sendData) => async (dispatch,getState) =>{
+    try {
+        dispatch({type:"IS_FETCHING"})
+        const { data }  = await api.post("/order/stripe-client-secret",sendData);
+        dispatch(
+            {type : "CLIENT_SECRET", 
+                payload : data})
+        localStorage.setItem("client-secret",JSON.stringify(data));
+        dispatch({type:"IS_SUCCESS"})
+    }catch (error) {
+        console.log(error);
+        toast.error(error?.response?.data?.message || error?.response?.data?.message || "failed to fetch client Secret")
+    }
+
+}
+export const stripePaymentConfirmation = (setErrorMessage,sendData,setLoading,toast) => async (dispatch,getState) =>{
+    try {
+        const response  = await api.post("/order/users/payment",sendData)
+        if(response.data){
+            localStorage.removeItem("CHECKOUT_ADDRESS");
+            localStorage.removeItem("cartItems");
+            localStorage.removeItem("clientSecret");
+            dispatch({type:"REMOVE_CLIENT_SECRET_ADDRESS"});
+            dispatch({type:"CLEAR_CART"})
+            toast.success("Order Accepted")
+        }else{
+            setErrorMessage("Payment failed,Please try again.")
+        }
+    }catch (error) {
+        setErrorMessage("Payment failed,Please try again.")
     }
 
 }

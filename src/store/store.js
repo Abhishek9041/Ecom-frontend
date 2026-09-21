@@ -10,8 +10,10 @@ const user= localStorage.getItem("auth")
 const cartItems = localStorage.getItem("cartItems")
     ? JSON.parse(localStorage.getItem("cartItems")):[];
 
+
+
 const initialState = {
-    auth : {user:user },
+    auth : {user:user},
     carts : {cart:cartItems},
 }
 const store = configureStore({
