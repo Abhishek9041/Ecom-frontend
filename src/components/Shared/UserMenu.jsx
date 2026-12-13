@@ -44,7 +44,7 @@ const UserMenu = () =>{
             >   
                 <Link to= "/profile">
                     <MenuItem className="flex gap-2"
-                        onClick={handleClose}>
+                        onClick={handleClose}> 
                             <FaUser  className="text-xl"/>
                             <span className='font-bold text-[16px] mt-1'>
                                 {user?.username}
