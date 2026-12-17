@@ -12,6 +12,11 @@ import PrivateRoute from "./components/PrivateRoute";
 import Register from "./components/auth/Register";
 import Checkout from "./components/Checkout/Checkout";
 import PaymentConfirmation from "./components/Checkout/PaymentConfirmation";
+import AdminLayout from "./components/Admin/AdminLayout";
+import Dashboard from "./components/Admin/dashboard/Dashboard";
+import AdminProducts from "./components/Admin/products/AdminProducts";
+import Category from "./components/Admin/categories/Category";
+import Seller from "./components/Admin/sellers/Seller";
 function App() {
   return (
     <React.Fragment>
@@ -32,6 +37,15 @@ function App() {
         <Route path = '/' element={<PrivateRoute/>}>
           <Route path = '/checkout' element = { <Checkout/> }></Route>
           <Route path = '/order-confirm' element = { <PaymentConfirmation/> }></Route>
+        </Route>
+        <Route path = '/' element = {<PrivateRoute adminOnly/>}>
+          <Route path= '/admin' element={ <AdminLayout/>}>
+            <Route path ="" element={<Dashboard/>} />
+            <Route path ="products" element={<AdminProducts/>} />
+            <Route path ="categories" element={<Category/>} />
+            <Route path ="sellers" element={<Seller/>} />
+          </Route>
+          
         </Route>
       </Routes>
     </Router>

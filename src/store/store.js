@@ -4,6 +4,7 @@ import { errorReducer } from "./Reducer/errorReducer";
 import { cartReducer } from "./Reducer/cartReducer";
 import { authReducer } from "./Reducer/authReducer";
 import { paymentMethodReducer} from "./Reducer/paymentMethodReducer";
+import { adminReducer } from "./Reducer/AdminReducer";
 
 const user= localStorage.getItem("auth")
     ? JSON.parse(localStorage.getItem("auth")):null;
@@ -22,7 +23,8 @@ const store = configureStore({
         errors : errorReducer,
         carts : cartReducer,
         auth: authReducer,
-        payment:paymentMethodReducer
+        payment:paymentMethodReducer,
+        admin : adminReducer
     },
     preloadedState:initialState
 })

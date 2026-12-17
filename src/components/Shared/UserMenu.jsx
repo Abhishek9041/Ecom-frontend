@@ -51,6 +51,16 @@ const UserMenu = () =>{
                             </span>
                     </MenuItem>
                 </Link>
+                {/* {user?.roles?.includes("ROLE_ADMIN") && (
+                    <Link to="/adminPanel">
+                        <MenuItem className="flex gap-2">
+                        <span className="font-bold text-[16px] mt-1">
+                            Admin Panel
+                        </span>
+                        </MenuItem>
+                    </Link>
+                )} */}
+
                 <Link to= "/orders">
                     <MenuItem className="flex gap-2"
                         onClick={handleClose}>

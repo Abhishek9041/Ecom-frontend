@@ -1,5 +1,5 @@
 import { bannerImageOne,bannerImageTwo,bannerImageThree,bannerImageFour,bannerImageFive,bannerImageSix } from "./constant";
-
+import { FaBoxOpen, FaHome, FaStore, FaThList } from "react-icons/fa";
 export const bannerList = [
   {
     id: 1,
@@ -45,3 +45,24 @@ export const bannerList = [
   },
 
 ];
+
+export const adminNavigation = [
+  {name:"DashBoard",
+   href:"/admin",
+   icon: FaHome,
+   current: true
+  },{
+   name:"Products",
+   href:"/admin/products",
+   icon: FaBoxOpen
+  },{
+   name:"Categories",
+   href:"/admin/categories",
+   icon: FaThList
+   
+  },{
+   name:"Sellers",
+   href:"/admin/sellers",
+   icon: FaStore
+  }
+]
